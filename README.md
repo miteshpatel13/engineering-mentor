@@ -83,6 +83,7 @@ The Mentor must never invent facts about a child repository — it inspects the 
 | **Database** | `database-review`, `database-indexing`, `soft-delete`, `uuid-strategy`, `idempotency` |
 | **API Design** | `api-contract-design`, `api-review`, `swagger-openapi` |
 | **Git Governance** | Git & Change Management Standard, applied through `code-review` |
+| **Stack Expertise** (optional) | [Stack specialist plugins](docs/integrations/stack-specialists.md) such as `node-mentor` (Node.js, NestJS, TypeORM/MySQL, Redis/BullMQ), consulted when installed; Mentor stays technology-independent |
 
 Each system keeps one responsibility: **Engineering Mentor governs *how* engineering is done. Spec Kit structures *what* is built and how the work is planned. Graft helps the agent *understand the existing codebase* before changing it.** None contains the others' source; see [`docs/architecture/engineering-workflow.md`](docs/architecture/engineering-workflow.md).
 
@@ -184,6 +185,7 @@ engineering-mentor/
 │   ├── architecture/engineering-workflow.md   # Mentor + Spec Kit + Graft architecture
 │   ├── integrations/spec-kit.md               # Spec Kit: versions, install, artifacts, upgrades
 │   ├── integrations/graft.md                  # Graft: versions, install, what to commit, upgrades
+│   ├── integrations/stack-specialists.md      # Optional stack specialists (node-mentor): roles, precedence, independence
 │   ├── Child Repository Integration.md
 │   ├── Governance Precedence Model.md
 │   ├── Skill Taxonomy.md
@@ -349,6 +351,9 @@ python3 scripts/run_context_discovery_tests.py
 python3 scripts/run_rules_and_exceptions_tests.py
 python3 scripts/run_governance_evaluation_tests.py
 python3 scripts/run_skill_test_evidence_tests.py
+
+# Independence from stack specialist plugins (no dependencies, no vendored framework docs)
+python3 scripts/validate_stack_independence.py
 ```
 
 ## Skills Catalog
@@ -437,4 +442,4 @@ Engineering Mentor uses semantic versioning for releases:
 - **MINOR** — backward-compatible new Skills, standards, SOPs, or capabilities.
 - **PATCH** — clarifications, corrections, and non-breaking improvements.
 
-Child repositories should pin or intentionally select a Mentor version rather than silently receiving uncontrolled breaking changes. See `docs/Versioning Strategy.md` for details. The current manifest version is `2.3.0`; `.claude-plugin/plugin.json` and the Antigravity `plugin.json` must always carry the same version (enforced by `scripts/validate_claude_plugin.py`). Claude Code users receive a release only when this version changes, so bump it on every release.
+Child repositories should pin or intentionally select a Mentor version rather than silently receiving uncontrolled breaking changes. See `docs/Versioning Strategy.md` for details. The current manifest version is `2.4.0`; `.claude-plugin/plugin.json` and the Antigravity `plugin.json` must always carry the same version (enforced by `scripts/validate_claude_plugin.py`). Claude Code users receive a release only when this version changes, so bump it on every release.

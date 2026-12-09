@@ -53,3 +53,15 @@ Use the specialized Engineering Mentor skills on demand for specific workflows:
 - Testing & Performance: `testing-review`, `performance-review`, `jmeter-performance-testing`, `algorithm-complexity`
 - Requirements & Context: `requirements-discipline`, `context-discovery`
 - People & Decision Assessment: `complex-thinking-capacity` (structured scenario interview for hiring, development, or stress-testing the reasoning in a plan)
+
+## 6. Stack Specialist Plugins
+
+Engineering Mentor stays technology-independent and works without any other plugin. When a stack specialist plugin is installed (its skills appear in the session; for example `node-mentor:*` for Node.js, NestJS, TypeORM/MySQL, Redis/BullMQ and related backend work), use it as the authority for that stack's implementation detail and official framework documentation:
+
+- Engineering Mentor governs **how software should be engineered**; the specialist covers **how a system in that stack should be implemented**.
+- For work in the specialist's stack, consult the matching specialist skill alongside the Mentor review or workflow. Findings keep the Mentor severity taxonomy and precedence.
+- Take framework facts from the specialist's version-matched official documentation, not from memory.
+- A specialist may tighten a Mentor rule for its stack, but never weaken a Mentor Mandatory rule. On conflict, the Mentor rule applies and the conflict is stated.
+- Never require a specialist. If none is installed, apply Mentor guidance to the repository's actual technology as usual.
+
+Details and the combined precedence order: `docs/integrations/stack-specialists.md`.
